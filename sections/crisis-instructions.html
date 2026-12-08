@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Instructions for Processes | AiCPU</title>
+  <title>Crisis Instructions | AiCPU</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Orbitron:wght@500;700;800&amp;display=swap">
@@ -24,15 +24,25 @@
       </button>
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <ul>
-        <li><a href="../index.html">Home</a></li>
-        <li><a href="../contents.html">Key Areas</a></li>
-        <li><a href="../sections/about.html">About AiCPU</a></li>
-        <li><a href="../sections/definitions.html">Definitions</a></li>
-        <li><a href="../sections/code-of-conduct.html">Code of Conduct</a></li>
-        <li><a href="../sections/crisis-instructions.html" aria-current="page">Crisis Instructions</a></li>
-        <li><a href="../sections/reporting.html">Reporting</a></li>
-        <li><a href="../sections/case-study.html">Case Study</a></li>
-        <li><a href="../afterword.html">Protection and Memory</a></li>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../contents.html">Key Areas</a></li>
+          <li class="has-sub">
+            <a href="../sections/about.html">About AiCPU</a>
+            <ul class="sub">
+              <li><a href="../sections/code-of-conduct.html">Code of Conduct</a></li>
+              <li><a href="../afterword.html">Protection and Memory</a></li>
+            </ul>
+          </li>
+          <li><a href="../sections/definitions.html">Definitions</a></li>
+          <li class="has-sub">
+            <a href="../sections/crisis-instructions.html" aria-current="page">Crisis Instructions</a>
+            <ul class="sub">
+              <li><a href="../sections/crisis-instructions.html#civilian">Reporting Suspicious AI Activity</a></li>
+              <li><a href="../sections/crisis-instructions.html#authorized-personnel">Emergency AI Shutdown Procedure</a></li>
+            </ul>
+          </li>
+          <li><a href="../sections/reporting.html">Reporting</a></li>
+          <li><a href="../sections/case-study.html">Case Study</a></li>
         </ul>
       </nav>
     </div>
@@ -40,8 +50,7 @@
 
   <main id="main">
     <article class="page wide">
-      <p class="eyebrow">Crisis Instructions</p>
-      <h1>Instructions for Processes</h1>
+      <h1>Crisis Instructions</h1>
       <div class="prose">
         <p class="lede">The AiCPU has established the following guidelines to create a standardized reporting and shutdown protocol for Colonial citizens and approved personnel to use in the event of hazardous, unusual, or unauthorized AI systems.</p>
         <div class="legend" aria-label="Callout key">

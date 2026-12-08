@@ -63,11 +63,13 @@ a:hover, a:focus-visible { text-shadow: var(--glow); }
   backdrop-filter: blur(6px);
   border-bottom: 1px solid var(--neon-deep);
 }
+/* Desktop: logo pinned to the far left, nav centered in the viewport
+   (3 columns: logo | nav | empty spacer of equal width) */
 .header-inner {
-  max-width: 1320px; margin: 0 auto;
   padding: .7rem 1.5rem;
-  display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1.5rem;
 }
+.header-inner .brand { justify-self: start; }
 .brand {
   display: flex; align-items: center; gap: .7rem;
   text-decoration: none; color: var(--text);
@@ -79,10 +81,23 @@ a:hover, a:focus-visible { text-shadow: var(--glow); }
 /* Logo: original is black on transparent; invert to white on dark */
 .logo-invert { filter: invert(1); }
 
-.site-nav ul {
-  list-style: none; margin: 0; padding: 0;
-  display: flex; flex-wrap: nowrap; gap: .15rem .2rem;
+.site-nav ul { list-style: none; margin: 0; padding: 0; }
+.site-nav > ul { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem .2rem; }
+
+/* Dropdowns (open on hover or keyboard focus; no JS needed) */
+.has-sub { position: relative; }
+.has-sub > a::after { content: "\25BE"; margin-left: .35rem; font-size: .75em; }
+.site-nav .sub {
+  display: none;
+  position: absolute; top: 100%; left: 0; z-index: 60;
+  min-width: 260px; padding: .4rem;
+  background: var(--bg-deep);
+  border: 1px solid var(--neon-deep); border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .5), var(--glow-soft);
 }
+.has-sub:hover > .sub, .has-sub:focus-within > .sub { display: block; }
+.site-nav .sub a { padding: .55rem .75rem; }
+.has-sub:has(.sub a[aria-current="page"]) > a { color: var(--neon); }
 .site-nav a {
   display: block; padding: .4rem .5rem; border-radius: 6px;
   color: var(--text-muted); text-decoration: none;
@@ -109,9 +124,17 @@ a:hover, a:focus-visible { text-shadow: var(--glow); }
     padding: .5rem 1.5rem 1rem;
   }
   .js .site-nav.open { display: block; }
-  .js .site-nav ul { flex-direction: column; }
+  .js .site-nav > ul { flex-direction: column; align-items: stretch; }
   .js .site-nav a { padding: .65rem .5rem; font-size: 1rem; }
-  .header-inner { flex-wrap: wrap; }
+  /* In the mobile menu, sub-items are always shown, indented under their parent */
+  .js .site-nav .sub {
+    display: block; position: static; min-width: 0;
+    padding: 0 0 0 1rem; margin-left: .5rem;
+    background: none; border: none; border-left: 1px solid var(--neon-deep); border-radius: 0; box-shadow: none;
+  }
+  .js .site-nav .sub a { padding: .5rem .5rem; font-size: .95rem; }
+  .js .has-sub > a::after { content: none; }
+  .header-inner { display: flex; flex-wrap: wrap; justify-content: space-between; }
 }
 
 /* ---------- Main layout ---------- */
