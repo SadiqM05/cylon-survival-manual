@@ -339,14 +339,13 @@ ol.toc .toc-desc { color: var(--text-muted); font-size: .95rem; }
 /* ---------- Pager & footer ---------- */
 .pager {
   max-width: calc(var(--measure) + 3rem); margin: 2rem auto 0; padding: 1.5rem 1.5rem 3rem;
-  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1rem; align-items: center;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: center;
   border-top: 1px solid var(--line);
 }
 .page.wide + .pager { max-width: 1100px; }
 .pager-home { display: none; } /* title page uses its Begin / Contents buttons instead */
 .pager a { text-decoration: none; font-weight: 600; font-size: .95rem; }
 .pager .prev { justify-self: start; }
-.pager .toc-link { justify-self: center; }
 .pager .next { justify-self: end; text-align: right; }
 .pager small { display: block; color: var(--text-muted); font-weight: 400; font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; }
 
