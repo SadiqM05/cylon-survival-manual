@@ -407,11 +407,76 @@ ol.toc .toc-desc { color: var(--text-muted); font-size: .95rem; }
 .site-footer a { color: var(--text-muted); text-decoration: none; }
 .site-footer a:hover { color: var(--neon); }
 
+/* ---------- Case study: overview (GOV.UK-style) ---------- */
+.breadcrumbs { font-size: .85rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+.breadcrumbs a { color: var(--text-muted); }
+.breadcrumbs span { margin: 0 .5rem; color: var(--neon-deep); }
+
+.meta-list {
+  display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1.25rem;
+  margin: 1.75rem 0 0; padding: 1rem 0;
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: .93rem;
+}
+.meta-list dt { color: var(--neon-mid); font-family: var(--font-head); font-size: .72rem; letter-spacing: .15em; text-transform: uppercase; padding-top: .2rem; }
+.meta-list dd { margin: 0; }
+
+.doc-card { display: grid; grid-template-columns: 96px 1fr; gap: 1.4rem; align-items: start; padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
+.doc-card h3 { margin: 0 0 .3rem; font-size: 1.05rem; }
+.doc-card h3 a { text-decoration: none; }
+.doc-card .doc-meta { color: var(--text-muted); font-size: .88rem; margin: 0 0 .5rem; }
+.doc-card p { margin: 0; font-size: .95rem; }
+.thumb {
+  width: 96px; height: 128px; padding: 12px 10px;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  background: var(--panel); border: 1px solid var(--neon-mid); border-radius: 6px; box-shadow: var(--glow-soft);
+}
+.thumb img { width: 46px; }
+.thumb i { display: block; height: 4px; width: 100%; background: var(--neon-deep); border-radius: 2px; }
+.thumb i.short { width: 60%; }
+.thumb i.hl { background: var(--neon); }
+.thumb.q { justify-content: center; font: 800 2.2rem var(--font-head); color: var(--neon); }
+
+/* ---------- Case study: full report (Brookings-style) ---------- */
+.report-toolbar { position: sticky; top: 61px; z-index: 40; background: rgba(18,18,18,.96); border-bottom: 1px solid var(--line); }
+.report-toolbar .inner { max-width: 1100px; margin: 0 auto; padding: .55rem 1.5rem; display: flex; align-items: center; gap: 1rem; }
+.report-toolbar .t { flex: 1; font-size: .85rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tool-btn { font: 600 .8rem var(--font-body); color: var(--neon); border: 1px solid var(--neon-mid); border-radius: 6px; padding: .35rem .8rem; text-decoration: none; white-space: nowrap; }
+.report-head { max-width: 1100px; margin: 0 auto; padding: 3rem 1.5rem 1rem; }
+.report-head h1 { max-width: 22ch; font-size: clamp(1.7rem, 3.6vw, 2.6rem); }
+.byline { display: flex; flex-wrap: wrap; gap: .3rem 1.5rem; color: var(--text-muted); font-size: .92rem; margin-top: 1rem; }
+.byline strong { color: var(--text); font-weight: 600; }
+.report-layout {
+  max-width: 1100px; margin: 0 auto; padding: 1rem 1.5rem 2rem;
+  display: grid; grid-template-columns: minmax(0, 70ch) 260px; gap: 3.5rem; justify-content: space-between;
+}
+.report-side { position: sticky; top: 125px; align-self: start; font-size: .9rem; }
+.report-side h2 { font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--neon-mid); border: none; margin: 0 0 .6rem; padding: 0; }
+.report-side ol { list-style: none; padding: 0; margin: 0 0 2rem; border-left: 1px solid var(--neon-deep); }
+.report-side li a { display: block; padding: .35rem 0 .35rem 1rem; color: var(--text-muted); text-decoration: none; }
+.report-side li a:hover, .report-side li a:focus-visible, .report-side li a[aria-current="page"] { color: var(--neon); box-shadow: inset 2px 0 0 var(--neon); }
+.summary-box { background: var(--panel); border: 1px solid var(--neon-deep); border-radius: var(--radius); padding: 1.4rem 1.6rem; margin: 0 0 2rem; }
+.summary-box h2 { margin: 0 0 .8rem; border: none; padding: 0; font-size: 1rem; letter-spacing: .15em; text-transform: uppercase; }
+.summary-box p { margin: 0 0 .8rem; }
+.summary-box p:last-child { margin: 0; }
+.runin { font-family: var(--font-head); font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; color: var(--neon); margin-right: .4rem; }
+.related { max-width: 1100px; margin: 0 auto; padding: 1rem 1.5rem 0; }
+.related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.related-grid a { display: block; text-decoration: none; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.25rem; }
+.related-grid a:hover, .related-grid a:focus-visible { border-color: var(--neon-mid); box-shadow: var(--glow-soft); text-shadow: none; }
+.related-grid .lbl { font: 700 .68rem var(--font-head); letter-spacing: .18em; text-transform: uppercase; color: var(--neon-mid); }
+.related-grid .ttl { display: block; font-family: var(--font-head); color: var(--neon); margin: .35rem 0 .3rem; }
+.related-grid .dsc { font-size: .88rem; color: var(--text-muted); }
+.related + .pager { max-width: 1100px; }
+@media (max-width: 900px) {
+  .report-layout { grid-template-columns: 1fr; }
+  .report-side { position: static; order: -1; }
+}
+
 /* ---------- Print ---------- */
 @media print {
   @page { margin: 2cm; }
   body { background: #fff; color: #000; font-size: 11pt; display: block; }
-  .site-header, .site-footer, .pager, .nav-toggle, .skip-link, .btn-row { display: none !important; }
+  .site-header, .site-footer, .pager, .nav-toggle, .skip-link, .btn-row, .report-toolbar, .report-side, .related { display: none !important; }
   h1, h2, h3, ol.toc .toc-title, dl.glossary dt, ol.steps h3, .card h3 { color: #000 !important; text-shadow: none !important; }
   a { color: #000; text-decoration: none; }
   main { page-break-before: always; }
