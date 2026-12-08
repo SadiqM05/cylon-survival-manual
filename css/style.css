@@ -298,7 +298,9 @@ figcaption .enlarge { white-space: nowrap; }
 
 .figure-pair { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .figure-pair figure { margin: 0; }
-.figure-pair img { max-height: 640px; width: 100%; object-fit: cover; object-position: top; }
+/* Infographics shown whole (uncropped) right on the page */
+.figure-pair img { width: 100%; max-width: 600px; margin: 0 auto; border: 1px solid var(--neon-deep); border-radius: var(--radius); }
+.figure-pair figcaption { text-align: center; }
 
 .chart-figure { max-width: 760px; margin-left: auto; margin-right: auto; }
 .chart-figure > a { background: #fff; }
