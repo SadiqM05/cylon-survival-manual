@@ -172,6 +172,31 @@ p { margin: 0 0 1.1rem; }
 .hero blockquote {
   max-width: 52ch; margin: 0 auto 2.5rem; font-size: 1.15rem; color: var(--text);
 }
+/* Contact info */
+address { font-style: normal; }
+.hero-contact { margin: 3rem auto 0; width: 100%; max-width: 760px; }
+.hero-contact h2 {
+  font-size: .95rem; letter-spacing: .25em; text-transform: uppercase;
+  border: none; margin: 0 0 1rem; padding: 0;
+}
+.hero-contact-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+  border-top: 1px solid var(--neon-deep); padding-top: 1.25rem;
+}
+.hero-contact-grid > div { display: flex; flex-direction: column; gap: .3rem; font-size: .95rem; color: var(--text); }
+.contact-label {
+  font-family: var(--font-head); font-size: .68rem; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--neon-mid);
+}
+.hero-contact-grid a { font-family: var(--font-head); font-weight: 700; font-size: 1.1rem; text-decoration: none; }
+@media (max-width: 640px) { .hero-contact-grid { grid-template-columns: 1fr; } }
+.contact-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); margin: 1.25rem 0; }
+.contact-grid .card { margin: 0; text-align: center; display: flex; flex-direction: column; }
+.contact-grid .contact-value { margin-top: auto; }
+h2#contact { text-align: center; }
+.contact-value { font-family: var(--font-head); font-size: 1.25rem; font-weight: 700; letter-spacing: .05em; }
+.contact-value a { text-decoration: none; }
+
 .credits { margin: 2.5rem 0 0; font-size: .9rem; color: var(--text-muted); }
 .placeholder { color: #f4c445; border: 1px dashed #f4c445; padding: .4rem .8rem; border-radius: 6px; }
 .btn-row { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
