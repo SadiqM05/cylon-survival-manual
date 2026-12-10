@@ -327,12 +327,19 @@ ol.steps p { margin-bottom: .6rem; }
 ol.steps .directive, ol.steps .option { margin: .6rem 0; }
 
 /* ---------- Glossary ---------- */
-dl.glossary { margin: 1.5rem 0; }
+/* Two definitions per row; one per row on narrow screens */
+dl.glossary { margin: 2rem 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+dl.glossary .term {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 1.25rem 1.4rem;
+}
 dl.glossary dt {
   font-family: var(--font-head); font-weight: 700; color: var(--neon);
-  font-size: 1.05rem; margin-top: 2rem;
+  font-size: 1.05rem; margin: 0;
 }
-dl.glossary dd { margin: .4rem 0 0; padding-left: 1.1rem; border-left: 2px solid var(--neon-deep); }
+dl.glossary dd { margin: .6rem 0 0; padding-left: 1.1rem; border-left: 2px solid var(--neon-deep); }
+dl.glossary dd p:last-child { margin-bottom: 0; }
+@media (max-width: 760px) { dl.glossary { grid-template-columns: 1fr; } }
 dl.glossary dd p { margin-bottom: .6rem; }
 dl.glossary .rec { color: var(--text-muted); }
 dl.glossary .rec strong { color: var(--neon-mid); font-weight: 600; }
@@ -440,7 +447,7 @@ ol.toc .toc-desc { color: var(--text-muted); font-size: .95rem; }
 .report-toolbar { position: sticky; top: 61px; z-index: 40; background: rgba(18,18,18,.96); border-bottom: 1px solid var(--line); }
 .report-toolbar .inner { max-width: 1100px; margin: 0 auto; padding: .55rem 1.5rem; display: flex; align-items: center; gap: 1rem; }
 .report-toolbar .t { flex: 1; font-size: .85rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.tool-btn { font: 600 .8rem var(--font-body); color: var(--neon); border: 1px solid var(--neon-mid); border-radius: 6px; padding: .35rem .8rem; text-decoration: none; white-space: nowrap; }
+.tool-btn { font: 600 .85rem var(--font-body); color: var(--neon); text-decoration: none; white-space: nowrap; }
 .report-head { max-width: 1100px; margin: 0 auto; padding: 3rem 1.5rem 1rem; }
 .report-head h1 { max-width: 22ch; font-size: clamp(1.7rem, 3.6vw, 2.6rem); }
 .byline { display: flex; flex-wrap: wrap; gap: .3rem 1.5rem; color: var(--text-muted); font-size: .92rem; margin-top: 1rem; }
@@ -467,9 +474,41 @@ ol.toc .toc-desc { color: var(--text-muted); font-size: .95rem; }
 .related-grid .ttl { display: block; font-family: var(--font-head); color: var(--neon); margin: .35rem 0 .3rem; }
 .related-grid .dsc { font-size: .88rem; color: var(--text-muted); }
 .related + .pager { max-width: 1100px; }
+.kq > h2:first-child { margin-top: 0; }
 @media (max-width: 900px) {
   .report-layout { grid-template-columns: 1fr; }
   .report-side { position: static; order: -1; }
+}
+
+/* ---------- Hover definitions (term tooltips) ----------
+   Markup: <span class="term-tip" tabindex="0" aria-describedby="tip-x">word
+             <span class="tip" role="tooltip" id="tip-x"><strong>Term</strong>Definition</span></span>
+   Shows on hover, keyboard focus, or tap (focus). No JS needed. */
+.term-tip {
+  position: relative; cursor: help;
+  border-bottom: 1px dashed var(--neon-mid);
+  outline-offset: 2px;
+}
+.term-tip:hover, .term-tip:focus { color: var(--neon); border-bottom-color: var(--neon); }
+.term-tip .tip {
+  position: absolute; left: 0; bottom: calc(100% + 10px); z-index: 30;
+  width: 320px; max-width: 80vw; padding: .8rem .95rem;
+  background: var(--bg-deep); color: var(--text);
+  border: 1px solid var(--neon-mid); border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.55), var(--glow-soft);
+  font: 400 .85rem/1.55 var(--font-body); text-align: left; white-space: normal;
+  opacity: 0; visibility: hidden; transform: translateY(4px);
+  transition: opacity .15s, transform .15s, visibility .15s;
+  pointer-events: none;
+}
+.term-tip .tip strong {
+  display: block; margin-bottom: .3rem;
+  font: 700 .72rem var(--font-head); letter-spacing: .12em; text-transform: uppercase; color: var(--neon);
+}
+.term-tip:hover .tip, .term-tip:focus .tip { opacity: 1; visibility: visible; transform: none; }
+@media (max-width: 600px) {
+  /* On phones the definition slides up as a panel at the bottom of the screen */
+  .term-tip .tip { position: fixed; left: 1rem; right: 1rem; bottom: 1rem; width: auto; max-width: none; }
 }
 
 /* ---------- Print ---------- */
@@ -492,5 +531,8 @@ ol.toc .toc-desc { color: var(--text-muted); font-size: .95rem; }
   .figure-pair img { max-height: none; object-fit: contain; }
   figure > a { border: none; }
   .muted, figcaption, .toc-desc, dl.glossary .rec { color: #333 !important; }
+  .term-tip .tip { display: none !important; }
+  .term-tip { border-bottom: none; }
+  dl.glossary .term { background: none !important; border-color: #888 !important; break-inside: avoid; }
   .draft-banner { color: #000; border-color: #000; }
 }

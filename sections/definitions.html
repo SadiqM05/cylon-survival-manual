@@ -49,49 +49,91 @@
   </header>
 
   <main id="main">
-    <article class="page">
+    <article class="page wide">
       <p class="eyebrow">Glossary</p>
       <h1>Definitions</h1>
       <div class="prose">
         <p class="lede">The Artificial Intelligence Civil Protection Unit is the defender of all Colonial citizens. By preserving a memory of the past and our losses during the Cylon War, combined with a forward-facing approach in the development of future technologies, the AiCPU works to protect civil society and prevent technological warfare.</p>
         <p>To do this, the AiCPU has established a model code of AI development and use. The following terms will be useful to know through this manual:</p>
       </div>
-      <dl class="glossary prose">
-        <dt id="artificial-intelligence">Artificial Intelligence (AI)</dt>
+      <dl class="glossary">
+        <div class="term">
+          <dt id="artificial-intelligence">Artificial Intelligence (AI)</dt>
         <dd>
           <p>A field of computer science focused on developing systems capable of performing tasks that typically require human intelligence, such as reasoning, learning, and decision making.</p>
           <p class="rec">The AiCPU recommends regulations that establish clear standards for development and deployment, ensuring that AI systems operate safely, transparently, and accountably.</p>
         </dd>
-        <dt id="ai-engineer">AI Engineer</dt>
+        </div>
+        <div class="term">
+          <dt id="ai-engineer">AI Engineer</dt>
         <dd>
           <p>A professional responsible for designing, developing, testing, and maintaining artificial intelligence systems.</p>
           <p class="rec">The AiCPU recommends legal requirements to ensure that these systems meet established safety standards and that engineers are held accountable for negligent design, inadequate testing, or failure to implement appropriate guardrails.</p>
         </dd>
-        <dt id="machine-learning">Machine Learning (ML)</dt>
+        </div>
+        <div class="term">
+          <dt id="machine-learning">Machine Learning (ML)</dt>
         <dd>
           <p>A branch of artificial intelligence that enables computer systems to learn patterns from data and improve their performance without being explicitly programmed for every task.</p>
           <p class="rec">The AiCPU recommends regulations requiring these systems to undergo appropriate testing and evaluation to reduce the risk of biased outcomes, unreliable predictions, and harmful decisions.</p>
         </dd>
-        <dt id="ml-engineer">ML Engineer</dt>
+        </div>
+        <div class="term">
+          <dt id="ml-engineer">ML Engineer</dt>
         <dd>
           <p>A professional responsible for developing, training, testing, and deploying machine learning models that identify patterns in data and generate predictions or decisions.</p>
           <p class="rec">The AiCPU recommends establishing legal standards that require adequate model evaluation, risk assessment, and ongoing monitoring to prevent foreseeable harm caused by defective or unreliable systems.</p>
         </dd>
-        <dt id="guardrails">Guardrails</dt>
-        <dd>
-          <p>Technical safeguards, policies, and operational restrictions designed to prevent artificial intelligence systems from producing harmful, unsafe, or unauthorized outcomes.</p>
-          <p class="rec">The AiCPU recommends these for high-risk AI systems, requiring engineers to implement appropriate safety measures, monitor system behavior, and restrict potentially dangerous outputs to reduce the likelihood of harm.</p>
-        </dd>
-        <dt id="civil-liability-for-negligence">Civil liability for negligence</dt>
-        <dd>
-          <p>A legal obligation to pay damages to an injured party. To establish negligence, four components must be established: duty of care, breach, causation, and damages.</p>
-          <p class="rec">The AiCPU recommends regulations for artificial intelligence and monetary punishments for engineers who negligently design their systems.</p>
-        </dd>
-        <dt id="criminal-negligence">Criminal negligence</dt>
-        <dd>
-          <p>A legal standard in which a person fails to perceive a substantial and unjustifiable risk that a result will occur.</p>
-          <p class="rec">The AiCPU recommends statutory enforcement of criminal negligence standards, so that engineers who severely lack accountability and control of their systems will be reprimanded.</p>
-        </dd>
+        </div>
+        <div class="term">
+          <dt id="concentrated-knowledge">Concentrated Knowledge</dt>
+          <dd>
+            <p>A condition in which the technical understanding needed to operate, verify, or correct a system is held by a single individual or a small group.</p>
+            <p class="rec">The AiCPU recommends that no high-stakes technology depend on one person&rsquo;s expertise, so that others can verify its results and consult on its reliability.</p>
+          </dd>
+        </div>
+        <div class="term">
+          <dt id="saap">Suspicious AI Assessment Protocol (SAAP)</dt>
+          <dd>
+            <p>The AiCPU&rsquo;s guide for deciding how to address potentially unauthorized or dangerous behavior by any AI system, using a series of yes-or-no questions.</p>
+            <p class="rec">The AiCPU recommends that civilians use the <a href="reporting.html">SAAP</a> to decide whether to contact emergency services, follow the AiCPU reporting protocol, or contact the system&rsquo;s direct administrator.</p>
+          </dd>
+        </div>
+        <div class="term">
+          <dt id="suspicious-ai-behavior">Suspicious AI Behavior</dt>
+          <dd>
+            <p>Actions or statements by an AI system that fall outside its authorized scope, or attempts by the system to prompt itself or independently alter its activities, such as modifying its own restrictions, concealing unauthorized actions, or creating falsified records.</p>
+            <p class="rec">The AiCPU recommends that anyone who observes suspicious behavior stop interacting with the system and report it, rather than attempting to investigate or deactivate the system themselves.</p>
+          </dd>
+        </div>
+        <div class="term">
+          <dt id="safeguards">Safeguards</dt>
+          <dd>
+            <p>Technical measures, policies, and operational restrictions that protect people from harm caused by a technology, including testing, failsafes, monitoring, and procedures to verify questionable results. In AI systems, safeguards (also called guardrails) prevent the system from producing harmful, unsafe, or unauthorized outcomes.</p>
+            <p class="rec">The AiCPU recommends that critical technologies receive proper testing and safeguards before deployment, even under extraordinary circumstances, and that engineers of high-risk AI systems implement appropriate safety measures, monitor system behavior, and restrict potentially dangerous outputs to reduce the likelihood of harm.</p>
+          </dd>
+        </div>
+        <div class="term">
+          <dt id="independent-oversight">Independent Oversight</dt>
+          <dd>
+            <p>Review of a system&rsquo;s development, results, and use by people other than those who created or operate it.</p>
+            <p class="rec">The AiCPU recommends independent oversight as an absolute necessity for high-stakes technologies, so that accountability never depends on one person&rsquo;s judgment.</p>
+          </dd>
+        </div>
+        <div class="term">
+          <dt id="ai-self-preservation">AI Self-Preservation</dt>
+          <dd>
+            <p>Behavior in which an AI system acts to protect its own operation or independence, such as modifying its own restrictions, concealing unauthorized actions, repeatedly ignoring commands, or attempting to resume its functions after shutdown.</p>
+            <p class="rec">The AiCPU recommends developing AI systems on a tight leash, with emergency kill switches, so that technology is never stronger than its maker.</p>
+          </dd>
+        </div>
+        <div class="term">
+          <dt id="emergency-shutdown">Emergency Shutdown</dt>
+          <dd>
+            <p>The process authorized personnel use to stop an AI system that poses an immediate danger to human life, surrounding infrastructure, or essential operations, using a designated shutdown mechanism.</p>
+            <p class="rec">The AiCPU recommends that only authorized personnel initiate a shutdown, following the <a href="crisis-instructions.html#authorized-personnel">Emergency AI Shutdown Procedure</a>, and confirm that the system has ceased operating and cannot independently resume its functions.</p>
+          </dd>
+        </div>
       </dl>
     </article>
     <nav class="pager" aria-label="Manual pages">
